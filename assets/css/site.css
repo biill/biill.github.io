@@ -396,19 +396,28 @@ button { font: inherit; color: inherit; }
   border-color: var(--border-strong);
 }
 
+.card__date {
+  font-family: var(--mono);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  margin-bottom: 8px;
+}
 .card__metric {
   font-family: var(--mono);
-  font-size: .8rem;
+  font-size: .78rem;
   font-weight: 600;
   letter-spacing: -.01em;
   color: var(--gold);
-  margin-bottom: 10px;
+  margin: 0 0 10px;
 }
 .card__title {
   font-size: 1.05rem;
   font-weight: 650;
   letter-spacing: -.01em;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 .card p:last-child {
   font-size: .92rem;
