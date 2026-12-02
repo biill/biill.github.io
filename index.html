@@ -28,7 +28,7 @@
     </a>
     <div class="nav__links">
       <a href="#about">About</a>
-      <a href="#career">Career</a>
+      <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
@@ -58,7 +58,7 @@
           from <strong>2–3 weeks to about 10 minutes</strong>.
         </p>
         <div class="hero__cta" data-reveal="up" style="--d:180ms">
-          <a class="btn btn--primary" href="#career">See the work</a>
+          <a class="btn btn--primary" href="#projects">See the work</a>
           <a class="btn btn--secondary" href="resume.pdf" target="_blank" rel="noopener">Download résumé</a>
           <a class="btn btn--ghost" href="https://www.linkedin.com/in/shan-tang/" target="_blank" rel="noopener">Get in touch</a>
         </div>
@@ -102,48 +102,216 @@
     </div>
   </section>
 
-  <!-- ───────────────────────── CAREER ───────────────────────── -->
-  <section class="section section--sunken" id="career">
+  <!-- ───────────────────────── PROJECTS ───────────────────────── -->
+  <section class="section section--sunken" id="projects">
     <div class="container">
       <div class="section__head">
-        <p class="eyebrow" data-reveal="up">Selected work</p>
-        <h2 class="h2" data-reveal="up" style="--d:60ms">What I've built, newest first.</h2>
+        <p class="eyebrow" data-reveal="up">Projects</p>
+        <h2 class="h2" data-reveal="up" style="--d:60ms">What I built, in detail.</h2>
+        <p class="lead" data-reveal="up" style="--d:120ms">Newest first. Each entry covers the problem, what I designed or built, and what changed.</p>
       </div>
 
-      <div class="cards">
-        <article class="card" data-reveal="up">
-          <p class="card__date">2026</p>
-          <h3 class="card__title">Federated deployment model</h3>
-          <p class="card__metric">2–3 weeks → 10 min</p>
-          <p>Proposed the federated integration model and drove it to approval: a three-stage,
-             self-mutating pipeline that deploys independently of the portal's release train. It led
-             Amazon Business to reposition the portal as a multi-tenant host, with Restock analytics
-             as the first tenant.</p>
+      <div class="projects">
+
+        <!-- 1 -->
+        <article class="project" data-reveal="up">
+          <header class="project__head">
+            <div>
+              <p class="project__date">2026</p>
+              <h3 class="project__title">Restock Analytics platform</h3>
+              <p class="project__role">Technical lead, architecture · Amazon Business</p>
+            </div>
+            <ul class="chips chips--tech">
+              <li>Java</li><li>TypeScript</li><li>React</li><li>AWS</li><li>GraphQL</li>
+            </ul>
+          </header>
+
+          <p class="project__context">Restock customers had no self-service analytics. The UI package was an
+            unmodified React template with no pipeline, no hosting, and no route into the Amazon Business portal.</p>
+
+          <div class="project__cols">
+            <div>
+              <h4>What I built</h4>
+              <ul>
+                <li>Federated micro-frontend embedded in the portal: a standalone single-page app with its own
+                    three-stage, self-mutating pipeline that deploys independently of the portal's release train.</li>
+                <li>The integration contract with the portal team — controller, feature gate, translations and
+                    routing — reusing the portal's navigation rather than rebuilding it.</li>
+                <li>Four analytics surfaces: inventory health; spend; service visits (completion rate, upcoming
+                    visits, per-visit table); and orders &amp; spend (fill rate, frequently ordered items, orders
+                    table, spend over time, spend by category).</li>
+                <li>Order and spend data model: seven tables built for idempotent replay and run-scoped keys,
+                    behind an enrichment boundary that keeps analytics out of the ordering system's tables.</li>
+                <li>Enrichment architecture: compared three options with both teams' senior engineers, then let
+                    production data decide — 37% of runs emit purchase events 2–10s after metadata, so a
+                    5-minute retry replaced a replay table.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Result</h4>
+              <ul class="project__result">
+                <li>Deployment went from 2–3 weeks on the shared release train to about 10 minutes.</li>
+                <li>Amazon Business repositioned the portal as a multi-tenant host; Restock analytics is the
+                    first tenant and the reference implementation.</li>
+                <li>Sized to 5% of the 2 TPS downstream limit, with two documented fallbacks that need no
+                    schema change.</li>
+              </ul>
+            </div>
+          </div>
         </article>
 
-        <article class="card" data-reveal="up" style="--d:60ms">
-          <p class="card__date">2026</p>
-          <h3 class="card__title">Order and spend architecture</h3>
-          <p class="card__metric">7 tables · 0.1 / 2 TPS</p>
-          <p>Designed the order-domain schema around an enrichment boundary that keeps analytics out of
-             the source system's tables — validated against production traffic, not assumptions.</p>
+        <!-- 2 -->
+        <article class="project" data-reveal="up">
+          <header class="project__head">
+            <div>
+              <p class="project__date">2024 – 2025</p>
+              <h3 class="project__title">Provisioning Data Web App</h3>
+              <p class="project__role">Design and build · Amazon Business operations</p>
+            </div>
+            <ul class="chips chips--tech">
+              <li>React</li><li>TypeScript</li><li>Internal APIs</li>
+            </ul>
+          </header>
+
+          <p class="project__context">The operations team configured Amazon Business agreements by hand, with
+            no single view of what had been configured or what state it was in.</p>
+
+          <div class="project__cols">
+            <div>
+              <h4>What I built</h4>
+              <ul>
+                <li>An internal console that auto-populates agreement configuration instead of requiring
+                    operators to assemble it field by field.</li>
+                <li>Provisioning tracking: one place to see the state of each agreement rather than chasing it
+                    across systems.</li>
+                <li>Worked around the Meridian UI library's pagination limits so large agreement sets render
+                    and stay usable.</li>
+                <li>Bulk configuration tooling with a Slack-approved workflow, reducing a seven-segment setup
+                    from 5+ minutes of manual entry to a single command.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Result</h4>
+              <ul class="project__result">
+                <li>514+ agreements managed through the console.</li>
+                <li>Roughly three engineer-hours a week returned to the team.</li>
+                <li>Configuration moved from manual per-agreement entry to a repeatable flow the ops team
+                    runs itself.</li>
+              </ul>
+            </div>
+          </div>
         </article>
 
-        <article class="card" data-reveal="up" style="--d:120ms">
-          <p class="card__date">2024 – 2025</p>
-          <h3 class="card__title">Provisioning Data Web App</h3>
-          <p class="card__metric">514+ agreements · 3 hrs/week</p>
-          <p>Internal console the operations team uses to configure agreements and track provisioning data:
-             514+ agreements covered, roughly three engineer-hours a week recovered.</p>
+        <!-- 3 -->
+        <article class="project" data-reveal="up">
+          <header class="project__head">
+            <div>
+              <p class="project__date">2024 – 2025</p>
+              <h3 class="project__title">Inter-company ordering flag</h3>
+              <p class="project__role">Design and rollout · Amazon Business</p>
+            </div>
+            <ul class="chips chips--tech">
+              <li>Java</li><li>REST</li><li>React</li><li>Weblab</li>
+            </ul>
+          </header>
+
+          <p class="project__context">Orders where Amazon is the customer have to be booked to the right
+            accounting segment. That classification was being decided manually, which put financial planning
+            at risk of landing in the wrong place.</p>
+
+          <div class="project__cols">
+            <div>
+              <h4>What I built</h4>
+              <ul>
+                <li>A flag carried through the ordering data model, the REST APIs and the operations console,
+                    so the classification travels with the order instead of being re-derived.</li>
+                <li>Rolled out behind a weblab so classification could be verified against real orders before
+                    it went broad.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Result</h4>
+              <ul class="project__result">
+                <li>Ordering and financial planning classify Amazon-as-customer orders automatically, in the
+                    correct accounting segment.</li>
+                <li>Removed a manual per-agreement setup step that the operations team had to perform.</li>
+              </ul>
+            </div>
+          </div>
         </article>
 
-        <article class="card" data-reveal="up" style="--d:180ms">
-          <p class="card__date">2022 – 2024</p>
-          <h3 class="card__title">AC3 at scale</h3>
-          <p class="card__metric">1M+ contacts / day</p>
-          <p>Delivered GraphQL changes for a global launch and cleared an AWS Connect migration blocker
-             on the customer-service contact platform.</p>
+        <!-- 4 -->
+        <article class="project" data-reveal="up">
+          <header class="project__head">
+            <div>
+              <p class="project__date">2024 – 2025</p>
+              <h3 class="project__title">Agreement validation service</h3>
+              <p class="project__role">Design and build · Amazon Business</p>
+            </div>
+            <ul class="chips chips--tech">
+              <li>Java</li><li>REST</li><li>Auth services</li>
+            </ul>
+          </header>
+
+          <p class="project__context">Failed orders were expensive to diagnose: account and customer identifiers
+            were only checked after the fact, so a bad one cost one to three days of investigation.</p>
+
+          <div class="project__cols">
+            <div>
+              <h4>What I built</h4>
+              <ul>
+                <li>A real-time validation service that checks BPO and LEG account IDs and customer IDs at
+                    input, integrating the account-structure and auth services.</li>
+                <li>Returned actionable errors to the caller instead of letting the order fail downstream.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Result</h4>
+              <ul class="project__result">
+                <li>Investigation cycles of one to three days became immediate feedback at entry.</li>
+                <li>Fewer failed orders reached the point where a human had to trace them.</li>
+              </ul>
+            </div>
+          </div>
         </article>
+
+        <!-- 5 -->
+        <article class="project" data-reveal="up">
+          <header class="project__head">
+            <div>
+              <p class="project__date">2022 – 2024</p>
+              <h3 class="project__title">AC3 customer-service platform</h3>
+              <p class="project__role">Software engineer · Amazon Customer Service</p>
+            </div>
+            <ul class="chips chips--tech">
+              <li>TypeScript</li><li>GraphQL</li><li>AWS Connect</li>
+            </ul>
+          </header>
+
+          <p class="project__context">The contact-handling platform Amazon customer-service associates use,
+            through a global launch and a China-region rollout.</p>
+
+          <div class="project__cols">
+            <div>
+              <h4>What I built</h4>
+              <ul>
+                <li>GraphQL API changes for the contact-handling platform that unblocked a global launch.</li>
+                <li>Diagnosed and fixed a region-specific contact error page defect that was affecting every
+                    China-based service associate.</li>
+                <li>Designed the access-control model for secure outbound call placement.</li>
+                <li>Cleared an AWS Connect migration blocker so the new contact flow could go live.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Result</h4>
+              <ul class="project__result">
+                <li>The new contact flow carries more than a million contacts a day.</li>
+                <li>China-based associates unblocked on the contact error page.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
       </div>
     </div>
   </section>
