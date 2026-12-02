@@ -153,14 +153,52 @@
                 <li>Deployment went from 2–3 weeks on the shared release train to about 10 minutes.</li>
                 <li>Amazon Business repositioned the portal as a multi-tenant host; Restock analytics is the
                     first tenant and the reference implementation.</li>
-                <li>Sized to 5% of the 2 TPS downstream limit, with two documented fallbacks that need no
-                    schema change.</li>
+                <li>The downstream analytics service caps at 2 requests per second. The design peaks at 0.1 — roughly 20x headroom — and two documented fallbacks need no schema change.</li>
               </ul>
             </div>
           </div>
         </article>
 
         <!-- 2 -->
+        <article class="project" data-reveal="up">
+          <header class="project__head">
+            <div>
+              <p class="project__date">2025</p>
+              <h3 class="project__title">Vending analytics report</h3>
+              <p class="project__role">Architecture and delivery · Amazon Business</p>
+            </div>
+            <ul class="chips chips--tech">
+              <li>React</li><li>TypeScript</li><li>AWS</li><li>Data pipeline</li>
+            </ul>
+          </header>
+
+          <p class="project__context">Vending customers needed reporting inside the Amazon Business portal. The
+            open question was where it should live — our own hosted application, or the existing Amazon Business
+            Analytics platform — and how the data behind it would be enriched.</p>
+
+          <div class="project__cols">
+            <div>
+              <h4>What I did</h4>
+              <ul>
+                <li>Led the architecture alignment between hosting our own app and building on the Amazon Business
+                    Analytics platform, working through the trade-offs in ownership, release cadence and delivery speed.</li>
+                <li>Took the design through four Principal Engineer reviews across multiple teams.</li>
+                <li>Evaluated alternative approaches to the data-enrichment pipeline before committing to one.</li>
+                <li>Delivered the report UI across three Amazon Business packages — shared npm modules, shared UI
+                    assets and website assets — with shared TypeScript types and a proxy service layer.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Result</h4>
+              <ul class="project__result">
+                <li>Delivered ahead of schedule.</li>
+                <li>The team ended up with a reviewed hosting decision and a documented enrichment approach,
+                    rather than an implicit one.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <!-- 3 -->
         <article class="project" data-reveal="up">
           <header class="project__head">
             <div>
@@ -202,7 +240,7 @@
           </div>
         </article>
 
-        <!-- 3 -->
+        <!-- 4 -->
         <article class="project" data-reveal="up">
           <header class="project__head">
             <div>
@@ -240,7 +278,7 @@
           </div>
         </article>
 
-        <!-- 4 -->
+        <!-- 5 -->
         <article class="project" data-reveal="up">
           <header class="project__head">
             <div>
@@ -275,7 +313,7 @@
           </div>
         </article>
 
-        <!-- 5 -->
+        <!-- 6 -->
         <article class="project" data-reveal="up">
           <header class="project__head">
             <div>
@@ -342,7 +380,7 @@
                     multi-tenant platform — four analytics surfaces, five new widgets, seven new tables.</li>
                 <li>Cut deployment from 2–3 weeks to about 10 minutes with a three-stage, self-mutating pipeline.</li>
                 <li>Designed the order and spend data model and the enrichment contract across two services;
-                    sized to 5% of the 2 TPS downstream throttle.</li>
+                    sized at 0.1 TPS against a 2 TPS downstream limit — 20x headroom.</li>
               </ul>
             </div>
 
