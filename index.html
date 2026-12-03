@@ -126,36 +126,84 @@
             </ul>
           </header>
 
-          <p class="project__context">Restock customers had no self-service analytics. The UI package was an
-            unmodified React template with no pipeline, no hosting, and no route into the Amazon Business portal.</p>
+          <p class="project__context">A self-service analytics dashboard that gives Restock customers business
+            insight into their own account — inventory health, spend, service visits and orders. Customers had
+            no view of this before; it existed only inside Amazon. Delivered in three releases over nine months.</p>
 
-          <div class="project__cols">
-            <div>
-              <h4>What I built</h4>
+          <div class="phases">
+
+            <div class="phase">
+              <div class="phase__label">
+                <span class="phase__name">Dashboard foundation</span>
+                <span class="phase__when">Apr – May 2026</span>
+              </div>
               <ul>
-                <li>Federated micro-frontend embedded in the portal: a standalone single-page app with its own
-                    three-stage, self-mutating pipeline that deploys independently of the portal's release train.</li>
-                <li>The integration contract with the portal team — controller, feature gate, translations and
-                    routing — reusing the portal's navigation rather than rebuilding it.</li>
-                <li>Four analytics surfaces: inventory health; spend; service visits (completion rate, upcoming
-                    visits, per-visit table); and orders &amp; spend (fill rate, frequently ordered items, orders
-                    table, spend over time, spend by category).</li>
-                <li>Order and spend data model: seven tables built for idempotent replay and run-scoped keys,
-                    behind an enrichment boundary that keeps analytics out of the ordering system's tables.</li>
-                <li>Enrichment architecture: compared three options with both teams' senior engineers, then let
-                    production data decide — 37% of runs emit purchase events 2–10s after metadata, so a
-                    5-minute retry replaced a replay table.</li>
+                <li>Built the federated micro-frontend embedded in the Amazon Business portal: a standalone SPA,
+                    three Brazil packages, and a self-mutating beta/gamma/prod pipeline that deploys independently
+                    of the portal's release train.</li>
+                <li>Landed the portal-side integration — controller, JSP, feature gate and translations — and
+                    reused the portal's navigation instead of rebuilding it.</li>
+                <li>Defined the first release's metrics (inventory health, spend, order) with PM and UX, and
+                    guided another engineer through the metric design end to end.</li>
+                <li>Shipped to the first external customer on 7/14, with full rollout by 7/30.</li>
+                <li>Influenced the portal team's Principal PM to reposition Amazon Business as a multi-tenant
+                    host — Restock analytics became the first tenant and the reference implementation.</li>
               </ul>
             </div>
-            <div>
-              <h4>Result</h4>
-              <ul class="project__result">
-                <li>Deployment went from 2–3 weeks on the shared release train to about 10 minutes.</li>
-                <li>Amazon Business repositioned the portal as a multi-tenant host; Restock analytics is the
-                    first tenant and the reference implementation.</li>
-                <li>The downstream analytics service caps at 2 requests per second. The design peaks at 0.1 — roughly 20x headroom — and two documented fallbacks need no schema change.</li>
+
+            <div class="phase">
+              <div class="phase__label">
+                <span class="phase__name">Service visits</span>
+                <span class="phase__when">Jul – Aug 2026</span>
+              </div>
+              <ul>
+                <li>Owned the metric definitions and technical design for three surfaces: a completion-rate card,
+                    an upcoming-visits card and a per-visit table with building, status and service-type filters.</li>
+                <li>Turned an ambiguous "completion rate" into a defensible definition — completed ÷ expected
+                    recurring appointments, capped at 100%, at building grain, excluding ad-hoc one-offs via the
+                    schedule type, with a prior-window delta and a data-freshness line.</li>
+                <li>Reconciled that definition against the existing weekly completion-rate ETL and documented
+                    where the customer-facing number intentionally differs.</li>
+                <li>Routed all three surfaces through the existing dashboard query path rather than a new
+                    integration, and shipped behind a server-side weblab.</li>
               </ul>
             </div>
+
+            <div class="phase">
+              <div class="phase__label">
+                <span class="phase__name">Orders and spend</span>
+                <span class="phase__when">Sep – Dec 2026</span>
+              </div>
+              <ul>
+                <li>Delivered five net-new widgets: fill rate, frequently ordered items, an orders table, spend
+                    over time, and spend by UNSPSC category.</li>
+                <li>Designed the order and spend data model — seven tables built for idempotent replay and
+                    run-scoped keys, including a run identifier on each order line so a line can exist before its
+                    enrichment arrives.</li>
+                <li>Chose the enrichment architecture from three options reviewed with both teams' senior
+                    engineers. Production data settled it: 37% of runs emit their purchase event 2–10s after
+                    metadata, so a 5-minute retry replaced a replay table and removed any need for direct access
+                    to the ordering system's tables.</li>
+                <li>Wrote the design doc and task breakdown that new engineers onboard from, and ran the recurring
+                    design reviews that kept the work moving as engineers rotated through.</li>
+                <li>Worked the downstream onboarding — a 2 TPS throttle and monitoring coverage — with the team
+                    that owns the analytics service.</li>
+              </ul>
+            </div>
+
+          </div>
+
+          <div class="project__outcome">
+            <h4>Result</h4>
+            <ul>
+              <li>Deployment went from 2–3 weeks on the shared release train to about 10 minutes.</li>
+              <li>Amazon Business repositioned the portal as a multi-tenant host; Restock analytics is the first
+                  tenant and the reference implementation.</li>
+              <li>Design sized at 0.1 requests per second against the downstream 2 TPS limit — about 20x
+                  headroom — with two documented fallbacks that need no schema change.</li>
+              <li>Numbers match Amazon Business Analytics, because both read the same downstream data — so the
+                  dashboard is trusted as a second view, not a competing one.</li>
+            </ul>
           </div>
         </article>
 
