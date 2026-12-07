@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shan (Sean) Tang — Software Engineer</title>
-<meta name="description" content="Shan Tang — software engineer at Amazon. Platform architecture for Amazon Business Restock analytics: federated deployment, order and spend data modeling, and customer-service platforms at scale.">
+<meta name="description" content="Shan Tang — software engineer at Amazon. Platform architecture for Amazon Business: Restock analytics for all 45 business customers, federated deployment, operations automation, and customer-service platforms at scale.">
 <meta name="theme-color" content="#12314f">
 <link rel="canonical" href="https://biill.github.io/">
 
@@ -53,9 +53,9 @@
         <p class="eyebrow" data-reveal="up">Software engineer · Amazon</p>
         <h1 class="hero__title" data-reveal="up" style="--d:60ms">Shan <span>(Sean)</span> Tang</h1>
         <p class="hero__lead" data-reveal="up" style="--d:120ms">
-          I build platform architecture for Amazon Business. Most recently: the federated model that
-          made Restock analytics a first-class tenant of a multi-tenant portal — and cut deployment
-          from <strong>2–3 weeks to about 10 minutes</strong>.
+          I build platform architecture for Amazon Business. All 45 Restock business customers now
+          self-serve their own program data through the analytics platform I led — and our own
+          pipeline cut deployment from <strong>2-3 weeks to about 10 minutes</strong>.
         </p>
         <div class="hero__cta" data-reveal="up" style="--d:180ms">
           <a class="btn btn--primary" href="#projects">See the work</a>
@@ -95,8 +95,7 @@
           against it.
         </p>
         <p data-reveal="up" style="--d:120ms">
-          I currently lead architecture for Restock analytics: four analytics surfaces, five new widgets,
-          seven new tables, and the federated deployment model underneath them.
+          I currently lead architecture for Restock analytics: four analytics surfaces, five new widgets, seven new tables, and the federated deployment model underneath them — now self-served by all 45 Restock business customers.
         </p>
       </div>
     </div>
@@ -119,49 +118,51 @@
             <div>
               <p class="project__date">2026</p>
               <h3 class="project__title">Restock Analytics platform</h3>
-              <p class="project__role">Technical lead, architecture · Amazon Business</p>
+              <p class="project__role">Technical lead, architecture &middot; Amazon Business</p>
             </div>
             <ul class="chips chips--tech">
               <li>Java</li><li>TypeScript</li><li>React</li><li>AWS</li><li>GraphQL</li>
             </ul>
           </header>
 
-          <p class="project__context">A self-service analytics dashboard that gives Restock customers business
-            insight into their own account — inventory health, spend, service visits and orders. Customers had
-            no view of this before; it existed only inside Amazon. Delivered in three releases over nine months.</p>
+          <p class="project__context">Amazon Business Services' first customer-facing analytics product, built
+            inside Amazon Business Analytics as a self-contained module. All 45 Restock business customers
+            (153 agreements) now self-serve their own program data &mdash; a capability they had asked for
+            &mdash; instead of waiting on hand-made account-manager PDF reports.</p>
 
           <div class="phases">
 
             <div class="phase">
               <div class="phase__label">
                 <span class="phase__name">Dashboard foundation</span>
-                <span class="phase__when">Apr – May 2026</span>
+                <span class="phase__when">Apr &ndash; May 2026 &middot; inventory health, Jul 2026</span>
               </div>
               <ul>
-                <li>Built the federated micro-frontend embedded in the Amazon Business portal: a standalone SPA,
-                    three Brazil packages, and a self-mutating beta/gamma/prod pipeline that deploys independently
-                    of the portal's release train.</li>
-                <li>Landed the portal-side integration — controller, JSP, feature gate and translations — and
-                    reused the portal's navigation instead of rebuilding it.</li>
+                <li>Proposed embedding the dashboard in Amazon Business Analytics as a self-contained module
+                    and carried the design through Principal Engineer review; the approved design lets ABA
+                    host other teams, and ABA now plans to become a multi-team platform with ABServ first.</li>
+                <li>Built the federated micro-frontend: a standalone SPA, three Brazil packages, and a
+                    self-mutating beta/gamma/prod pipeline that deploys independently of the portal's
+                    release train.</li>
+                <li>Landed the portal-side integration &mdash; controller, JSP, feature gate and translations
+                    &mdash; and reused the portal's navigation instead of rebuilding it.</li>
+                <li>Negotiated agreements with three partner teams: ABA Madrid, ABA Hyderabad and DCS.</li>
                 <li>Defined the first release's metrics (inventory health, spend, order) with PM and UX, and
-                    guided another engineer through the metric design end to end.</li>
-                <li>Shipped to the first external customer on 7/14, with full rollout by 7/30.</li>
-                <li>Influenced the portal team's Principal PM to reposition Amazon Business as a multi-tenant
-                    host — Restock analytics became the first tenant and the reference implementation.</li>
+                    coached another engineer through the metric design end to end.</li>
               </ul>
             </div>
 
             <div class="phase">
               <div class="phase__label">
                 <span class="phase__name">Service visits</span>
-                <span class="phase__when">Jul – Aug 2026</span>
+                <span class="phase__when">Jul &ndash; Aug 2026 &middot; launched Aug 2026</span>
               </div>
               <ul>
                 <li>Owned the metric definitions and technical design for three surfaces: a completion-rate card,
                     an upcoming-visits card and a per-visit table with building, status and service-type filters.</li>
-                <li>Turned an ambiguous "completion rate" into a defensible definition — completed ÷ expected
-                    recurring appointments, capped at 100%, at building grain, excluding ad-hoc one-offs via the
-                    schedule type, with a prior-window delta and a data-freshness line.</li>
+                <li>Turned an ambiguous "completion rate" into a defensible definition &mdash; completed &divide;
+                    expected recurring appointments, capped at 100%, at building grain, excluding ad-hoc one-offs
+                    via the schedule type, with a prior-window delta and a data-freshness line.</li>
                 <li>Reconciled that definition against the existing weekly completion-rate ETL and documented
                     where the customer-facing number intentionally differs.</li>
                 <li>Routed all three surfaces through the existing dashboard query path rather than a new
@@ -172,22 +173,23 @@
             <div class="phase">
               <div class="phase__label">
                 <span class="phase__name">Orders and spend</span>
-                <span class="phase__when">Sep – Dec 2026</span>
+                <span class="phase__when">Sep &ndash; Dec 2026 &middot; launching Dec 2026</span>
               </div>
               <ul>
                 <li>Delivered five net-new widgets: fill rate, frequently ordered items, an orders table, spend
                     over time, and spend by UNSPSC category.</li>
-                <li>Designed the order and spend data model — seven tables built for idempotent replay and
+                <li>With our SDM and Sr. SDEs, folded the planned separate spend phase into orders and spend:
+                    one design pairs order events with cost data, so customers get orders, deliveries and spend
+                    in one report &mdash; saving a second design and launch cycle of 3&ndash;4 weeks.</li>
+                <li>Designed the order and spend data model &mdash; seven tables built for idempotent replay and
                     run-scoped keys, including a run identifier on each order line so a line can exist before its
                     enrichment arrives.</li>
                 <li>Chose the enrichment architecture from three options reviewed with both teams' senior
-                    engineers. Production data settled it: 37% of runs emit their purchase event 2–10s after
+                    engineers. Production data settled it: 37% of runs emit their purchase event 2&ndash;10s after
                     metadata, so a 5-minute retry replaced a replay table and removed any need for direct access
                     to the ordering system's tables.</li>
                 <li>Wrote the design doc and task breakdown that new engineers onboard from, and ran the recurring
                     design reviews that kept the work moving as engineers rotated through.</li>
-                <li>Worked the downstream onboarding — a 2 TPS throttle and monitoring coverage — with the team
-                    that owns the analytics service.</li>
               </ul>
             </div>
 
@@ -196,13 +198,13 @@
           <div class="project__outcome">
             <h4>Result</h4>
             <ul>
-              <li>Deployment went from 2–3 weeks on the shared release train to about 10 minutes.</li>
+              <li>All 45 Restock business customers (153 agreements) self-serve their own program data.</li>
+              <li>Deployment went from 2&ndash;3 weeks on the shared release train to about 10 minutes.</li>
               <li>Amazon Business repositioned the portal as a multi-tenant host; Restock analytics is the first
                   tenant and the reference implementation.</li>
-              <li>Design sized at 0.1 requests per second against the downstream 2 TPS limit — about 20x
-                  headroom — with two documented fallbacks that need no schema change.</li>
-              <li>Numbers match Amazon Business Analytics, because both read the same downstream data — so the
-                  dashboard is trusted as a second view, not a competing one.</li>
+              <li>Design sized at 0.1 requests per second against the downstream 2 TPS limit &mdash; about 20x
+                  headroom &mdash; with two documented fallbacks that need no schema change.</li>
+              <li>Numbers match Amazon Business Analytics, because both read the same downstream data.</li>
             </ul>
           </div>
         </article>
@@ -211,41 +213,163 @@
         <article class="project" data-reveal="up">
           <header class="project__head">
             <div>
-              <p class="project__date">2025</p>
-              <h3 class="project__title">Vending analytics report</h3>
-              <p class="project__role">Architecture and delivery · Amazon Business</p>
+              <p class="project__date">2026</p>
+              <h3 class="project__title">Self-service case-pack quantities</h3>
+              <p class="project__role">Design and build &middot; Amazon Business operations</p>
             </div>
             <ul class="chips chips--tech">
-              <li>React</li><li>TypeScript</li><li>AWS</li><li>Data pipeline</li>
+              <li>AutoSIM</li><li>Lambda</li><li>IAM</li><li>Python</li>
             </ul>
           </header>
 
-          <p class="project__context">Vending customers needed reporting inside the Amazon Business portal. The
-            open question was where it should live — our own hosted application, or the existing Amazon Business
-            Analytics platform — and how the data behind it would be enriched.</p>
+          <p class="project__context">Case-pack quantities had to be added and updated by an engineer on call
+            before an order could be placed automatically &mdash; a recurring blocker for customers and a
+            permanent source of incidents.</p>
 
           <div class="project__cols">
             <div>
-              <h4>What I did</h4>
+              <h4>What I built</h4>
               <ul>
-                <li>Led the architecture alignment between hosting our own app and building on the Amazon Business
-                    Analytics platform, working through the trade-offs in ownership, release cadence and delivery speed.</li>
-                <li>Took the design through four Principal Engineer reviews across multiple teams.</li>
-                <li>Evaluated alternative approaches to the data-enrichment pipeline before committing to one.</li>
-                <li>Delivered the report UI across three Amazon Business packages — shared npm modules, shared UI
-                    assets and website assets — with shared TypeScript types and a proxy service layer.</li>
+                <li>Defined the end-to-end self-service mechanism where none existed: an SOP plus three
+                    SIM-T templates (Read / Create / Update) wired to AutoSIM.</li>
+                <li>Owned the security design &mdash; least-privilege cross-account IAM, ExternalId-gated and
+                    scoped to invoke only the case-pack Lambda &mdash; so non-engineers can run it unassisted.</li>
+                <li>Built the AutoSIM rules that validate input, invoke the Lambda, post results and auto-resolve
+                    the ticket, with guardrails so no engineer is in the loop.</li>
+                <li>Shipped a missing-case-pack observability metric so the failure mode was visible before it
+                    blocked an order.</li>
               </ul>
             </div>
             <div>
               <h4>Result</h4>
               <ul class="project__result">
-                <li>Delivered ahead of schedule.</li>
-                <li>The team ended up with a reviewed hosting decision and a documented enrichment approach,
-                    rather than an implicit one.</li>
+                <li>129 requests auto-resolved since Mar 2026 &mdash; 68% of all case-pack tickets &mdash; with no
+                    engineer involved.</li>
+                <li>Turnaround fell from about 18 hours waiting for an on-call engineer to about 13 seconds.</li>
+                <li>14 people, mostly Operations, now self-serve, which removes the recurring
+                    "missing case-pack quantity blocks ordering" incidents.</li>
               </ul>
             </div>
           </div>
         </article>
+
+        <!-- 3 -->
+        <article class="project" data-reveal="up">
+          <header class="project__head">
+            <div>
+              <p class="project__date">2026</p>
+              <h3 class="project__title">Vending report spending categories</h3>
+              <p class="project__role">Feature delivery &middot; Amazon Business Analytics</p>
+            </div>
+            <ul class="chips chips--tech">
+              <li>TypeScript</li><li>Java</li><li>Weblab</li>
+            </ul>
+          </header>
+
+          <p class="project__context">Vending customers saw raw product codes instead of categories they could
+            read or filter. The reporting change was owned by another team, inside their services.</p>
+
+          <div class="project__cols">
+            <div>
+              <h4>What I did</h4>
+              <ul>
+                <li>Scoped the change with PM and UX as a fast follow-up to the vending report.</li>
+                <li>Built it inside two services owned by the ABA team and earned their review and sign-off.</li>
+                <li>Released behind an on/off switch so it could be rolled back safely, then removed the switch
+                    after a full rollout.</li>
+                <li>Found and fixed a data-mapping bug that was blocking the report's automated tests.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Result</h4>
+              <ul class="project__result">
+                <li>All ABA vending-report users now see readable, filterable spending categories instead of
+                    raw product codes &mdash; fully launched Apr 2026.</li>
+                <li>Delivered ahead of the committed date, in another team's code, with their sign-off.</li>
+                <li>Unblocked the vending report's automated tests.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="project" data-reveal="up">
+          <header class="project__head">
+            <div>
+              <p class="project__date">2026</p>
+              <h3 class="project__title">AI on-call assistant for device enrollment</h3>
+              <p class="project__role">Design and build &middot; ABServ</p>
+            </div>
+            <ul class="chips chips--tech">
+              <li>Claude</li><li>Agent tooling</li><li>Python</li><li>Security review</li>
+            </ul>
+          </header>
+
+          <p class="project__context">Apple device-enrollment failures came to the on-call rota as manual
+            investigations: gather IDs across four systems, decide who should act, then write the email.</p>
+
+          <div class="project__cols">
+            <div>
+              <h4>What I built</h4>
+              <ul>
+                <li>Built the assistant from real tickets and shared it in the team's AI toolkit next to the
+                    original process, so it was adopted rather than replaced.</li>
+                <li>Connected the four tools it needs: the ticketing system, read-only enrollment data, the
+                    purchase lookup and Outlook.</li>
+                <li>Routed every ticket update through an approved, security-certified agent instead of
+                    building a new integration.</li>
+                <li>Wrote the routing rules for each error type, with a person approving every action.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Result</h4>
+              <ul class="project__result">
+                <li>Adopted by the team: 5 Apple escalations since Sep 2026 went out in the assistant's
+                    standard format.</li>
+                <li>Saves roughly 30 minutes per escalation &mdash; about 2.5 hours so far.</li>
+                <li>Nothing is emailed or changed without the on-call's approval.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="project" data-reveal="up">
+          <header class="project__head">
+            <div>
+              <p class="project__date">2026</p>
+              <h3 class="project__title">Release pipeline &amp; developer tooling</h3>
+              <p class="project__role">Operational excellence &middot; ABServ Analytics</p>
+            </div>
+            <ul class="chips chips--tech">
+              <li>CI/CD</li><li>AWS</li><li>Claude Code</li>
+            </ul>
+          </header>
+
+          <p class="project__context">Release checks were slow and flaky, and local development environments
+            failed in ways that cost engineers time rather than catching defects.</p>
+
+          <div class="project__cols">
+            <div>
+              <h4>What I built</h4>
+              <ul>
+                <li>Split the Analytics end-to-end test suite into three parallel runs to cut the release gate.</li>
+                <li>Built a scheduled Claude Code /loop job that stands up and monitors the local backend,
+                    dashboard UI and database tunnel, auto-recovering them as credentials and tunnels expire.</li>
+                <li>Set up cross-team onboarding orchestration so each seven-segment onboarding step routes to
+                    the owning team with its SOP attached, removing on-call ambiguity.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Result</h4>
+              <ul class="project__result">
+                <li>Median test gate fell from 15.4 to 8.2 minutes, and timed-out runs from 47% to about 2%.</li>
+                <li>Local environments now recover themselves instead of needing a manual reset.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
         <!-- 3 -->
         <article class="project" data-reveal="up">
           <header class="project__head">
@@ -424,8 +548,8 @@
               <h4 class="role__title">Restock Analytics — Technical Lead, Architecture
                 <span class="role__when">2026</span></h4>
               <ul class="role__list">
-                <li>Set the architecture and technical direction from an unmodified React template to a live,
-                    multi-tenant platform — four analytics surfaces, five new widgets, seven new tables.</li>
+                <li>Set the architecture and technical direction from an unmodified React template to a live, multi-tenant platform — four analytics surfaces, five new widgets, seven new tables.</li>
+                <li>All 45 Restock business customers (153 agreements) now self-serve their own program data, replacing hand-made account-manager PDF reports.</li>
                 <li>Cut deployment from 2–3 weeks to about 10 minutes with a three-stage, self-mutating pipeline.</li>
                 <li>Designed the order and spend data model and the enrichment contract across two services;
                     sized at 0.1 TPS against a 2 TPS downstream limit — 20x headroom.</li>
@@ -433,11 +557,12 @@
             </div>
 
             <div class="role">
-              <h4 class="role__title">Amazon Business — Internal Tooling &amp; Ordering
-                <span class="role__when">Apr 2024 – 2025</span></h4>
+              <h4 class="role__title">Amazon Business — Automation, Tooling &amp; AI
+                <span class="role__when">Apr 2024 — 2026</span></h4>
               <ul class="role__list">
-                <li>Built the Provisioning Data Web App (React/TypeScript), an internal console that automates
-                    agreement configuration and tracks provisioning data across 514+ agreements.</li>
+                <li>Built a self-service flow for case-pack quantities — 129 requests auto-resolved since Mar 2026 (68% of all case-pack tickets), cutting turnaround from about 18 hours to about 13 seconds.</li>
+                <li>Built the Provisioning Data Web App (React/TypeScript), an internal console that automates agreement configuration and tracks provisioning data across 514+ agreements.</li>
+                <li>Built an AI on-call assistant for device-enrollment failures — 5 escalations since Sep 2026, about 30 minutes saved each, with a person approving every action.</li>
                 <li>Designed an inter-company flag across data model, APIs and console so ordering and finance
                     classify Amazon-as-customer orders under the correct accounting segment.</li>
               </ul>
